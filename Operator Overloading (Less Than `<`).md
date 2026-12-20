@@ -6,23 +6,30 @@ To write a Python program that demonstrates **operator overloading** by overload
 
 ---
 
-## 🧠 ALGORITHM
+```python
+class A:
+    def __init__(self, a):
+        self.a = a
 
-1. **Create Class `A`**:
-   - Define the `__init__()` method to initialize the object with a value `a`.
+    def __lt__(self, o):
+        if self.a < o.a:
+            return "ob1 is less than ob2"
+        else:
+            return "ob2 is less than ob1"
 
-2. **Overload the `<` Operator**:
-   - Define the `__lt__()` method with logic:
-     - If `self.a < o.a`, return `"ob1 is less than ob2"`
-     - Else, return `"ob2 is less than ob1"`
+ob1 = A(2)
+ob2 = A(3)
 
-3. **Create Objects**:
-   - Instantiate two objects `ob1` and `ob2` with values.
+print(ob1 < ob2)
+```
 
-4. **Use `<` Operator**:
-   - Use `print(ob1 < ob2)` to trigger the overloaded behavior.
+Output:
 
----
+```
+ob1 is less than ob2
+```
+
+Result: The program overloads the `<` operator using the `__lt__()` method in class `A`. Since `ob1.a` (2) is less than `ob2.a` (3), it prints "ob1 is less than ob2".
 
 ## 💻 Program
 
