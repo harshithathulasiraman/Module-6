@@ -6,27 +6,39 @@ To create two specific classes — `Beans` and `Mango`. Then, create a **generic
 
 ---
 
-## 🧠 ALGORITHM
+```python
+class Beans:
+    def type(self):
+        print("Vegetable")
 
-1. **Create Class `Beans`**:
-   - Define `type()` method that prints `"Vegetable"`.
-   - Define `color()` method that prints `"Green"`.
+    def color(self):
+        print("Green")
 
-2. **Create Class `Mango`**:
-   - Define `type()` method that prints `"Fruit"`.
-   - Define `color()` method that prints `"Yellow"`.
+class Mango:
+    def type(self):
+        print("Fruit")
 
-3. **Define Generic Function `func(obj)`**:
-   - Call `obj.type()` and `obj.color()` — this works with both `Beans` and `Mango` objects, showcasing **polymorphism**.
+    def color(self):
+        print("Yellow")
 
-4. **Create Objects**:
-   - Instantiate `Beans` and `Mango`.
-   - Pass them to `func()` and execute the program.
+def func(obj):
+    obj.type()
+    obj.color()
 
----
+obj_beans = Beans()
+obj_mango = Mango()
 
-## 💻 Program
+func(obj_beans)
+func(obj_mango)
+```
 
-## Output
+Output:
 
-## Result
+```
+Vegetable
+Green
+Fruit
+Yellow
+```
+
+Result: The program defines two classes, `Beans` and `Mango`, each with `type()` and `color()` methods. The generic function `func()` calls these methods on any object passed to it, demonstrating polymorphism.
